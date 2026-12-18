@@ -5705,7 +5705,9 @@ function formatCitizenForDisplay(val) {
   // ตั้งค่าขนาดตัวอักษร (บันทึกแยกตามเครื่อง/เบราว์เซอร์)
   // ==========================================
   const FONT_SIZE_OPTIONS = [
-    { value: 0.85, label: 'เล็ก' },
+    { value: 0.7,  label: 'เล็กพิเศษ' },
+    { value: 0.8,  label: 'เล็กมาก' },
+    { value: 0.9,  label: 'เล็ก' },
     { value: 1,    label: 'ปกติ' },
     { value: 1.15, label: 'ใหญ่' },
     { value: 1.3,  label: 'ใหญ่มาก' },
@@ -5722,7 +5724,8 @@ function formatCitizenForDisplay(val) {
   }
 
   function getFontScale() {
-    return parseFloat(localStorage.getItem('clinic_font_scale')) || 1;
+    const saved = parseFloat(localStorage.getItem('clinic_font_scale')) || 1;
+    return FONT_SIZE_OPTIONS.reduce((best, o) => Math.abs(o.value - saved) < Math.abs(best - saved) ? o.value : best, 1);
   }
 
   function openFontSizeSettings() {
@@ -5737,7 +5740,9 @@ function formatCitizenForDisplay(val) {
       title: '🔤 ตั้งค่าขนาดตัวอักษร',
       html: `<div style="text-align:left;">
                <p style="font-size:13px; color:#666; margin-bottom:8px;">เลือกขนาดแล้วหน้าจอจะเปลี่ยนให้ดูทันที (บันทึกไว้เฉพาะเครื่องนี้)</p>
+               <div style="max-height:60vh; overflow-y:auto; padding-right:4px;">
                ${optionsHtml}
+               </div>
              </div>`,
       showCancelButton: true,
       confirmButtonText: '💾 บันทึก',

@@ -3,6 +3,16 @@
 <head>
   <base target="_top">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- ติดตั้งเป็นแอป (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0284c7">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Clinic LIS">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <title>ระบบบริหารงานโรงพยาบาล</title>
   <!-- Google Fonts: Noto Sans Thai -->
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -602,6 +612,7 @@
         </div>
         <button type="submit" id="btnLogin" class="btn-primary mt-2">เข้าสู่ระบบ (Login)</button>
       </form>
+      <button type="button" class="install-app-btn hidden" onclick="installApp()" style="margin-top: 12px; width: 100%; padding: 10px; border-radius: 6px; border: 1px dashed #0284c7; background: #f0f9ff; color: #0284c7; font-weight: 600; cursor: pointer; font-family: inherit;">📲 ติดตั้งแอปลงเครื่อง</button>
     </div>
   </div>
 </template>
@@ -639,6 +650,7 @@
         <div class="menu-item" id="menu-inventory" onclick="loadMenu('inventory')">📦 คลังเวชภัณฑ์ / ชุดตรวจ</div>
         <div class="menu-item" id="menu-settings" onclick="loadMenu('settings')">⚙️ ตั้งค่าระบบ</div>
         <div class="menu-item" id="menu-fontsize" onclick="openFontSizeSettings()">🔤 ตั้งค่าขนาดตัวอักษร</div>
+        <div class="menu-item install-app-btn hidden" id="menu-install" onclick="installApp()">📲 ติดตั้งแอปลงเครื่อง</div>
       </div>
     </div>
 
@@ -5768,6 +5780,72 @@ function formatCitizenForDisplay(val) {
   }
 
   applyFontScale(getFontScale());
+
+  // ==========================================
+  // ติดตั้งเป็นแอป (PWA) บนคอมพิวเตอร์และมือถือ
+  // ==========================================
+  let deferredInstallPrompt = null;
+  function isAppInstalled() {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  }
+  function isIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  }
+  function refreshInstallButtons() {
+    const show = !isAppInstalled();
+    document.querySelectorAll('.install-app-btn').forEach(el => {
+      if (el.classList.contains('hidden') === show) el.classList.toggle('hidden', !show);
+    });
+  }
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    refreshInstallButtons();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    refreshInstallButtons();
+    if (window.Swal) Swal.fire({ icon: 'success', title: 'ติดตั้งแอปเรียบร้อย', text: 'เปิดใช้งานได้จากไอคอน "Clinic LIS" บนหน้าจอ', timer: 2500, showConfirmButton: false });
+  });
+  // หน้าจอถูกสร้างใหม่เมื่อสลับหน้า (login ↔ ระบบหลัก) จึงตรวจปุ่มติดตั้งอีกครั้งทุกครั้งที่หน้าเปลี่ยน
+  document.addEventListener('DOMContentLoaded', () => {
+    const appBox = document.getElementById('app-container');
+    if (appBox) new MutationObserver(refreshInstallButtons).observe(appBox, { childList: true });
+    refreshInstallButtons();
+  });
+
+  async function installApp() {
+    if (deferredInstallPrompt) {
+      deferredInstallPrompt.prompt();
+      const choice = await deferredInstallPrompt.userChoice;
+      if (choice.outcome === 'accepted') deferredInstallPrompt = null;
+      return;
+    }
+    let steps;
+    if (isIOS()) {
+      steps = `<ol style="text-align:left; line-height:1.9;">
+        <li>เปิดหน้านี้ด้วย <b>Safari</b></li>
+        <li>กดปุ่ม <b>แชร์</b> (สี่เหลี่ยมมีลูกศรชี้ขึ้น ⬆️)</li>
+        <li>เลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b> (Add to Home Screen)</li>
+        <li>กด <b>"เพิ่ม"</b></li></ol>`;
+    } else if (/android/i.test(navigator.userAgent)) {
+      steps = `<ol style="text-align:left; line-height:1.9;">
+        <li>เปิดหน้านี้ด้วย <b>Chrome</b></li>
+        <li>กดเมนู <b>⋮</b> มุมขวาบน</li>
+        <li>เลือก <b>"ติดตั้งแอป"</b> หรือ <b>"เพิ่มลงในหน้าจอหลัก"</b></li></ol>`;
+    } else {
+      steps = `<ol style="text-align:left; line-height:1.9;">
+        <li>เปิดหน้านี้ด้วย <b>Google Chrome</b> หรือ <b>Microsoft Edge</b></li>
+        <li>กดไอคอน <b>ติดตั้ง</b> ท้ายช่องที่อยู่เว็บ<br>หรือเมนู <b>⋮</b> → <b>"แคสต์ บันทึก และแชร์"</b> → <b>"ติดตั้งหน้าเว็บเป็นแอป"</b></li>
+        <li>กด <b>"ติดตั้ง"</b> แอปจะอยู่บนเดสก์ท็อปและเมนู Start</li></ol>`;
+    }
+    Swal.fire({ title: '📲 ติดตั้งแอปลงเครื่อง', html: steps, confirmButtonText: 'เข้าใจแล้ว' });
+  }
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost', '127.0.0.1'].includes(location.hostname))) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW:', err)));
+  }
+
 
   function toggleTheme() {
     const body = document.body;

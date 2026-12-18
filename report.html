@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ใบรายงานผลการตรวจ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Thai', sans-serif; margin: 0; background: #e5e7eb; }
+    .toolbar { position: sticky; top: 0; background: #1e3a8a; color: #fff; padding: 10px 16px; display: flex; gap: 10px; align-items: center; justify-content: space-between; z-index: 10; }
+    .toolbar button { background: #fff; color: #1e3a8a; border: none; padding: 8px 16px; border-radius: 6px; font-family: inherit; font-weight: 600; cursor: pointer; }
+    #page { background: #fff; width: 210mm; min-height: 297mm; margin: 20px auto; padding: 10mm; box-sizing: border-box; box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+    #msg { text-align: center; padding: 60px 20px; color: #475569; }
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      #page { margin: 0; box-shadow: none; width: auto; min-height: auto; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="js/server.js"></script>
+  <script src="js/gas-shim.js"></script>
+</head>
+<body>
+  <div class="toolbar">
+    <span>📄 ใบรายงานผลการตรวจ — กด "พิมพ์ / บันทึก PDF" แล้วเลือกปลายทางเป็น "Save as PDF"</span>
+    <button onclick="window.print()">🖨️ พิมพ์ / บันทึก PDF</button>
+  </div>
+  <div id="page"><div id="msg">กำลังโหลดใบรายงานผล...</div></div>
+  <script>
+    (async function () {
+      const page = document.getElementById('page');
+      const caseId = new URLSearchParams(location.search).get('case');
+      try {
+        if (!caseId) throw new Error('ไม่พบเลขเคส');
+        if (!(await ClinicBackend.hasSession())) throw new Error('กรุณาเข้าสู่ระบบในหน้าหลักก่อน แล้วเปิดใบรายงานผลอีกครั้ง');
+        page.innerHTML = await ClinicBackend.renderReport(caseId);
+        document.title = 'รายงานผล ' + caseId;
+      } catch (e) {
+        page.innerHTML = '<div id="msg">⚠️ ' + String(e.message || e).replace(/</g, '&lt;') + '</div>';
+      }
+    })();
+  </script>
+</body>
+</html>

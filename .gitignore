@@ -1,0 +1,9 @@
+# ห้ามนำข้อมูลผู้รับบริการ / ไฟล์ส่งออก / กุญแจลับ ขึ้น GitHub
+*.xlsx
+*.csv
+*.pdf
+*.env
+.env*
+*service_role*
+backup/
+exports/

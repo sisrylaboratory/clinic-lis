@@ -366,7 +366,7 @@
   const OVERRIDES = {
     async loginUser(username, password) {
       const { error } = await SB.auth.signInWithPassword({ email: loginEmail(username), password: String(password || '') });
-      if (error) return { success: false, message: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', errorCode: 'INVALID_CREDENTIALS' };
+      if (error) return { success: false, message: 'อีเมลหรือรหัสผ่านไม่ถูกต้อง', errorCode: 'INVALID_CREDENTIALS' };
       const { data: row, error: pErr } = await SB.rpc('my_profile');
       if (pErr || !row) {
         await SB.auth.signOut();
@@ -395,14 +395,18 @@
     },
 
     async saveUserData(formData, actionUser) {
+      const email = String(formData.username || formData.email || '').trim().toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return { success: false, message: 'กรุณาระบุอีเมลให้ถูกต้อง' };
       const { error } = await SB.rpc('admin_save_user', {
-        p_user_id: formData.userId || '', p_username: String(formData.username || '').trim(),
+        p_user_id: formData.userId || '', p_username: email,
         p_fullname: formData.fullName || '', p_role: formData.role || 'Viewer',
-        p_email: formData.email || '', p_phone: formData.phone || '', p_default_password: '123456'
+        p_email: email, p_phone: formData.phone || '', p_default_password: '123456'
       });
       if (error) return { success: false, message: error.message };
-      writeAudit(actionUser || {}, formData.userId ? 'UPDATE' : 'CREATE', 'Users', formData.userId || formData.username, formData.userId ? 'Updated user details' : 'Created new user');
-      return { success: true, message: formData.userId ? 'บันทึกข้อมูลผู้ใช้สำเร็จ' : 'สร้างผู้ใช้สำเร็จ (รหัสผ่านเริ่มต้น 123456 และต้องเปลี่ยนเมื่อเข้าสู่ระบบครั้งแรก)' };
+      writeAudit(actionUser || {}, formData.userId ? 'UPDATE' : 'CREATE', 'Users', formData.userId || email, formData.userId ? 'Updated user details' : 'Created new user');
+      return { success: true, message: formData.userId
+        ? 'บันทึกข้อมูลผู้ใช้สำเร็จ'
+        : 'เพิ่มผู้ใช้สำเร็จ ให้ผู้ใช้เข้าสู่ระบบด้วยอีเมล ' + email + ' และรหัสผ่านเริ่มต้น 123456 (ระบบจะบังคับให้เปลี่ยนรหัสเมื่อเข้าครั้งแรก)' };
     },
 
     async toggleUserStatus(userId, currentStatus, actionUser) {
@@ -422,7 +426,8 @@
 
     async updateMyProfile(userId, profileData) {
       const { error } = await SB.rpc('update_my_profile', {
-        p_fullname: profileData.fullName || '', p_email: profileData.email || '-', p_phone: profileData.phone || '-'
+        p_fullname: profileData.fullName || '', p_email: null, p_phone: profileData.phone || '-',
+        p_profile_pic: profileData.profilePic === undefined ? null : profileData.profilePic
       });
       if (error) return { success: false, message: error.message };
       return { success: true, message: 'อัปเดตโปรไฟล์สำเร็จ' };
@@ -434,7 +439,10 @@
   };
 
   async function callServer(name, args) {
-    if (OVERRIDES[name]) return OVERRIDES[name].apply(null, args);
+    if (OVERRIDES[name]) {
+      try { return await OVERRIDES[name].apply(null, args); }
+      finally { invalidateCache(); } // ข้อมูลผู้ใช้เปลี่ยนผ่าน RPC → โหลดใหม่ครั้งถัดไป
+    }
     return runServer(name, args);
   }
 
@@ -466,6 +474,121 @@
   window.google = window.google || {};
   window.google.script = { run: makeRunner(null, null, undefined) };
 
+  // ------------------------------------------------------------------
+  // โลโก้องค์กร + ไอคอนแอป (Supabase Storage bucket "branding")
+  // ------------------------------------------------------------------
+  const DEFAULT_LOGO = 'https://i.postimg.cc/ZnZBK2JR/logo.png';
+  const BRAND_FILES = {
+    logo: 'org-logo.png',
+    icons: [
+      { path: 'icon-192.png', size: 192, pad: 0.08 },
+      { path: 'icon-512.png', size: 512, pad: 0.08 },
+      { path: 'icon-maskable-512.png', size: 512, pad: 0.2 },
+      { path: 'apple-touch-icon.png', size: 180, pad: 0.08 }
+    ]
+  };
+  function brandPublicUrl(path) {
+    return SB.storage.from('branding').getPublicUrl(path).data.publicUrl;
+  }
+  let logoPromise = null;
+  function getOrgLogoUrl(force) {
+    if (logoPromise && !force) return logoPromise;
+    logoPromise = (async () => {
+      try {
+        const url = brandPublicUrl(BRAND_FILES.logo);
+        const res = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+        if (!res.ok) return DEFAULT_LOGO;
+        const ver = (res.headers.get('etag') || res.headers.get('last-modified') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 24);
+        const out = url + (ver ? '?v=' + ver : '');
+        try { localStorage.setItem('clinic_org_logo', out); } catch (e) {}
+        return out;
+      } catch (e) {
+        return localStorage.getItem('clinic_org_logo') || DEFAULT_LOGO;
+      }
+    })();
+    return logoPromise;
+  }
+  function loadImage(src) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => resolve(img);
+      img.onerror = () => reject(new Error('เปิดไฟล์รูปภาพไม่ได้'));
+      img.src = src;
+    });
+  }
+  function canvasToBlob(canvas, type, quality) {
+    return new Promise((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('แปลงรูปภาพไม่สำเร็จ')), type, quality));
+  }
+  // รูปขนาดไม่เกิน maxSize (คงสัดส่วน, พื้นหลังโปร่งใส)
+  function fitImage(img, maxSize) {
+    const scale = Math.min(1, maxSize / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c;
+  }
+  // ไอคอนสี่เหลี่ยมจัตุรัส พื้นขาว โลโก้อยู่กลาง
+  function squareIcon(img, size, pad) {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    const g = c.getContext('2d');
+    g.fillStyle = '#ffffff';
+    g.fillRect(0, 0, size, size);
+    const box = size * (1 - pad * 2);
+    const scale = Math.min(box / img.naturalWidth, box / img.naturalHeight);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+    return c;
+  }
+  async function uploadBrandFile(path, blob) {
+    const { error } = await SB.storage.from('branding').upload(path, blob, { upsert: true, cacheControl: '60', contentType: 'image/png' });
+    if (error) throw new Error('อัปโหลด ' + path + ' ไม่สำเร็จ: ' + error.message);
+  }
+  async function setOrgLogoFromSource(src) {
+    const img = await loadImage(src);
+    await uploadBrandFile(BRAND_FILES.logo, await canvasToBlob(fitImage(img, 600), 'image/png'));
+    for (const ic of BRAND_FILES.icons) {
+      await uploadBrandFile(ic.path, await canvasToBlob(squareIcon(img, ic.size, ic.pad), 'image/png'));
+    }
+    return getOrgLogoUrl(true);
+  }
+
+  // ย่อรูปโปรไฟล์เป็นสี่เหลี่ยมจัตุรัส 256px (JPEG) เก็บเป็น data URL
+  async function makeProfilePicture(file) {
+    if (!file || !/^image\//.test(file.type)) throw new Error('กรุณาเลือกไฟล์รูปภาพ');
+    const url = URL.createObjectURL(file);
+    try {
+      const img = await loadImage(url);
+      const size = 256, s = Math.min(img.naturalWidth, img.naturalHeight);
+      const c = document.createElement('canvas');
+      c.width = c.height = size;
+      const g = c.getContext('2d');
+      g.fillStyle = '#ffffff';
+      g.fillRect(0, 0, size, size);
+      g.drawImage(img, (img.naturalWidth - s) / 2, (img.naturalHeight - s) / 2, s, s, 0, 0, size, size);
+      return c.toDataURL('image/jpeg', 0.85);
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  window.ClinicBranding = {
+    DEFAULT_LOGO: DEFAULT_LOGO,
+    getOrgLogoUrl: getOrgLogoUrl,
+    publicUrl: brandPublicUrl,
+    async uploadOrgLogo(file) {
+      if (!file || !/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('รองรับเฉพาะไฟล์ PNG, JPG หรือ WEBP');
+      if (file.size > 5 * 1024 * 1024) throw new Error('ไฟล์ใหญ่เกิน 5 MB');
+      const url = URL.createObjectURL(file);
+      try { return await setOrgLogoFromSource(url); } finally { URL.revokeObjectURL(url); }
+    },
+    resetOrgLogo() { return setOrgLogoFromSource(DEFAULT_LOGO); },
+    makeProfilePicture: makeProfilePicture
+  };
+
   // ใช้ในหน้า report.html
   window.ClinicBackend = {
     sb: SB,
@@ -473,7 +596,8 @@
     async renderReport(caseId) {
       const out = await runServer('generatePDFReport', [caseId], { dryRun: true, capture: true });
       if (!out.report) throw new Error((out.result && out.result.message) || 'ไม่สามารถสร้างใบรายงานผลได้');
-      return out.report;
+      const logo = await getOrgLogoUrl();
+      return out.report.split(DEFAULT_LOGO).join(logo);
     }
   };
 })();

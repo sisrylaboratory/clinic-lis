@@ -7,8 +7,8 @@
   <!-- ติดตั้งเป็นแอป (PWA) -->
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#0284c7">
-  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" id="app-favicon" href="https://mlemwntryndhixcwjhzx.supabase.co/storage/v1/object/public/branding/icon-192.png">
+  <link rel="apple-touch-icon" id="app-apple-icon" href="https://mlemwntryndhixcwjhzx.supabase.co/storage/v1/object/public/branding/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Clinic LIS">
@@ -590,7 +590,7 @@
   <div class="login-wrapper">
     <div class="login-brand">
       <div class="login-icon">
-        <img src="https://i.postimg.cc/ZnZBK2JR/logo.png" width="180" alt="logo" class="mb-3">
+        <img src="https://i.postimg.cc/ZnZBK2JR/logo.png" width="180" alt="logo" class="mb-3 org-logo" style="max-height: 180px; object-fit: contain;">
       </div>
       <h1>คลินิกเทคนิคการแพทย์ซิสเตอร์ ศูนย์ระยอง</h1>
       <p>Laboratory & Clinic Information System (LIS/CIS)<br>เพื่อการบริหารจัดการข้อมูลที่รวดเร็วและปลอดภัย</p>
@@ -602,8 +602,8 @@
 
       <form id="loginForm" onsubmit="handleLogin(event)">
         <div class="form-group">
-          <label for="username">ชื่อผู้ใช้งาน (Username)</label>
-          <input type="text" id="username" class="form-control" required autocomplete="username" placeholder="กรอกชื่อผู้ใช้งาน">
+          <label for="username">อีเมล (Email)</label>
+          <input type="text" id="username" class="form-control" required autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="กรอกอีเมลที่ใช้เข้าสู่ระบบ">
         </div>
         <div class="form-group">
           <label for="password">รหัสผ่าน (Password)</label>
@@ -623,7 +623,7 @@
     <div class="sidebar">
       <div class="sidebar-header">
         <div style="font-size: 30px;">
-          <img src="https://i.postimg.cc/ZnZBK2JR/logo.png" width="90" alt="logo" class="mb-3">
+          <img src="https://i.postimg.cc/ZnZBK2JR/logo.png" width="90" alt="logo" class="mb-3 org-logo" style="max-height: 90px; object-fit: contain;">
         </div>
         <h4>คลินิกเทคนิคการแพทย์ซิสเตอร์ ศูนย์ระยอง</h4>
         <div style="margin-top: 15px;">
@@ -1926,6 +1926,9 @@
       <button class="tab-btn active" id="tab-btn-users" onclick="switchSettingsTab('users')">
         👥 ผู้ใช้งานระบบ
       </button>
+      <button class="tab-btn" id="tab-btn-branding" onclick="switchSettingsTab('branding')">
+        🏢 โลโก้องค์กร
+      </button>
       <button class="tab-btn" id="tab-btn-audit" onclick="switchSettingsTab('audit')">
         📋 ประวัติการใช้งาน (Audit Logs)
       </button>
@@ -1941,13 +1944,40 @@
         <table class="data-table">
           <thead>
             <tr style="background-color: #d1fae5;">
-              <th>Username</th><th>ชื่อ-นามสกุล</th><th>สิทธิ์การใช้งาน (Role)</th><th>สถานะ</th><th>จัดการ</th>
+              <th>อีเมล (ใช้เข้าสู่ระบบ)</th><th>ชื่อ-นามสกุล</th><th>สิทธิ์การใช้งาน (Role)</th><th>สถานะ</th><th>จัดการ</th>
             </tr>
           </thead>
           <tbody id="users-table-body">
             <tr><td colspan="5" class="text-center">กำลังโหลดข้อมูล...</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+
+    <!-- แท็บ: โลโก้องค์กร / ไอคอนแอป -->
+    <div id="tab-content-branding" class="tab-content">
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; margin-top: 15px;">
+        <div style="text-align: center;">
+          <div style="width: 220px; height: 220px; border: 1px dashed #cbd5e1; border-radius: 12px; display: flex; align-items: center; justify-content: center; background: #fff;">
+            <img id="branding-preview" class="org-logo" src="https://i.postimg.cc/ZnZBK2JR/logo.png" alt="โลโก้องค์กร" style="max-width: 200px; max-height: 200px; object-fit: contain;">
+          </div>
+          <div style="font-size: 12px; color: var(--text-muted); margin-top: 6px;">โลโก้ปัจจุบัน</div>
+        </div>
+        <div style="flex: 1; min-width: 260px;">
+          <h4 style="margin-bottom: 8px;">เปลี่ยนโลโก้องค์กร</h4>
+          <p style="font-size: 14px; color: var(--text-muted); line-height: 1.7; margin-bottom: 12px;">
+            โลโก้นี้จะแสดงที่หน้าเข้าสู่ระบบ เมนูด้านซ้าย ใบรายงานผล และใช้เป็น<b>ไอคอนแอป</b>บนคอมพิวเตอร์/มือถือ<br>
+            แนะนำไฟล์ PNG พื้นหลังโปร่งใส รูปสี่เหลี่ยมจัตุรัส ขนาดไม่เกิน 5 MB
+          </p>
+          <input type="file" id="branding-file" accept="image/png,image/jpeg,image/webp" class="form-control" style="max-width: 360px;">
+          <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
+            <button type="button" class="btn-primary" style="width: auto;" onclick="uploadOrgLogo()">⬆️ อัปโหลดโลโก้</button>
+            <button type="button" class="btn-primary" style="width: auto; background-color: var(--secondary-color);" onclick="resetOrgLogo()">↩️ ใช้โลโก้เริ่มต้น</button>
+          </div>
+          <p style="font-size: 12px; color: var(--text-muted); margin-top: 12px; line-height: 1.6;">
+            เครื่องที่ติดตั้งแอปไว้แล้วจะเห็นไอคอนใหม่เมื่อเบราว์เซอร์อัปเดตแอปเอง (อาจใช้เวลาหลายวัน) หรือถอนการติดตั้งแล้วติดตั้งใหม่
+          </p>
+        </div>
       </div>
     </div>
 
@@ -5479,7 +5509,7 @@ function formatCitizenForDisplay(val) {
 
   // ฟังก์ชันสลับหน้าแท็บในหน้าตั้งค่าระบบ
   function switchSettingsTab(tabName) {
-    const tabs = ['users', 'audit']; // มีแค่ users กับ audit
+    const tabs = ['users', 'branding', 'audit'];
     
     // ซ่อนเนื้อหาและลบสีปุ่มที่ Active อยู่เดิม
     tabs.forEach(t => {
@@ -5593,8 +5623,10 @@ function formatCitizenForDisplay(val) {
       title: userId ? 'แก้ไขข้อมูลผู้ใช้' : 'เพิ่มผู้ใช้ใหม่',
       html: `
         <div style="text-align:left;">
-          <label style="font-size:12px;">Username</label>
-          <input id="u-username" class="swal2-input" style="width: 85%; margin-top:5px;" value="${username}" ${userId ? 'readonly' : ''}>
+          <label style="font-size:12px;">อีเมล (ใช้เข้าสู่ระบบ)</label>
+          <input id="u-username" type="email" class="swal2-input" style="width: 85%; margin-top:5px;" value="${username.indexOf('@') !== -1 ? username : ''}" placeholder="name@example.com" autocapitalize="off" spellcheck="false">
+          ${userId && username.indexOf('@') === -1 ? `<div style="font-size:12px; color:#b45309; margin-top:4px;">บัญชีนี้ยังใช้ชื่อผู้ใช้แบบเดิม (<b>${username}</b>) ใส่อีเมลเพื่อเปลี่ยนเป็นการเข้าสู่ระบบด้วยอีเมล</div>` : ''}
+          ${userId ? '' : '<div style="font-size:12px; color:#64748b; margin-top:4px;">รหัสผ่านเริ่มต้นคือ <b>123456</b> ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบครั้งแรก</div>'}
           <label style="font-size:12px; display:block; margin-top:10px;">ชื่อ-นามสกุล</label>
           <input id="u-fullname" class="swal2-input" style="width: 85%; margin-top:5px;" value="${fullName}">
           <label style="font-size:12px; display:block; margin-top:10px;">สิทธิ์การใช้งาน (Role)</label>
@@ -5611,10 +5643,21 @@ function formatCitizenForDisplay(val) {
       confirmButtonText: 'บันทึก',
       confirmButtonColor: 'var(--primary-color)',
       preConfirm: () => {
+        const email = document.getElementById('u-username').value.trim().toLowerCase();
+        const fullName = document.getElementById('u-fullname').value.trim();
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          Swal.showValidationMessage('กรุณาระบุอีเมลให้ถูกต้อง');
+          return false;
+        }
+        if (!fullName) {
+          Swal.showValidationMessage('กรุณาระบุชื่อ-นามสกุล');
+          return false;
+        }
         return {
           userId: userId,
-          username: document.getElementById('u-username').value,
-          fullName: document.getElementById('u-fullname').value,
+          username: email,
+          email: email,
+          fullName: fullName,
           role: document.getElementById('u-role').value
         };
       }
@@ -5810,8 +5853,9 @@ function formatCitizenForDisplay(val) {
   // หน้าจอถูกสร้างใหม่เมื่อสลับหน้า (login ↔ ระบบหลัก) จึงตรวจปุ่มติดตั้งอีกครั้งทุกครั้งที่หน้าเปลี่ยน
   document.addEventListener('DOMContentLoaded', () => {
     const appBox = document.getElementById('app-container');
-    if (appBox) new MutationObserver(refreshInstallButtons).observe(appBox, { childList: true });
+    if (appBox) new MutationObserver(() => { refreshInstallButtons(); applyOrgLogo(); }).observe(appBox, { childList: true });
     refreshInstallButtons();
+    applyOrgLogo();
   });
 
   async function installApp() {
@@ -5859,26 +5903,41 @@ function formatCitizenForDisplay(val) {
   // ==========================================
   // ระบบตั้งค่าโปรไฟล์ส่วนตัว (ฉบับอักษรย่อ)
   // ==========================================
+  function avatarUrlFor(user) {
+    return (user && user.profilePic) || ('https://ui-avatars.com/api/?name=' + encodeURIComponent((user && user.fullName) || 'User') + '&background=87CEFA&color=fff');
+  }
+
   function openProfileModal() {
+    let newPic;          // undefined = ไม่เปลี่ยน, '' = ลบรูป, 'data:...' = รูปใหม่
+    const loginEmail = String(currentUser.username || '').indexOf('@') !== -1
+      ? currentUser.username
+      : (currentUser.username || '') + ' (ชื่อผู้ใช้แบบเดิม — ให้ผู้ดูแลระบบเปลี่ยนเป็นอีเมล)';
     Swal.fire({
       title: 'ตั้งค่าโปรไฟล์ส่วนตัว',
       html: `
         <div style="text-align: left;">
-          <div style="text-align: center; margin-bottom: 20px;">
-            <!-- 🟢 แสดงเฉพาะรูปวงกลมอักษรย่อ -->
-            <img id="preview-avatar" src="https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.fullName)}&background=87CEFA&color=fff" style="width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+          <div style="text-align: center; margin-bottom: 16px;">
+            <img id="preview-avatar" src="${avatarUrlFor(currentUser)}" style="width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <div style="display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap;">
+              <label style="background:#e0f2fe; color:#0284c7; padding:6px 12px; border-radius:16px; font-size:13px; cursor:pointer; font-weight:600;">
+                📷 เปลี่ยนรูปโปรไฟล์
+                <input type="file" id="p-pic" accept="image/*" style="display:none;">
+              </label>
+              <button type="button" id="p-pic-remove" style="background:#fee2e2; color:#dc2626; border:none; padding:6px 12px; border-radius:16px; font-size:13px; cursor:pointer; font-family:inherit; ${currentUser.profilePic ? '' : 'display:none;'}">🗑️ ลบรูป</button>
+            </div>
           </div>
           <div class="form-group" style="margin-bottom: 10px;">
             <label style="font-size:12px; margin-bottom: 4px;">ชื่อ-นามสกุล</label>
-            <input id="p-fullname" class="form-control" style="font-size: 14px;" value="${currentUser.fullName}">
+            <input id="p-fullname" class="form-control" style="font-size: 14px;" value="${escHtml(currentUser.fullName || '')}">
           </div>
           <div class="form-group" style="margin-bottom: 10px;">
-            <label style="font-size:12px; margin-bottom: 4px;">อีเมล (Email)</label>
-            <input id="p-email" type="email" class="form-control" style="font-size: 14px;" value="${currentUser.email || ''}">
+            <label style="font-size:12px; margin-bottom: 4px;">อีเมลที่ใช้เข้าสู่ระบบ</label>
+            <input class="form-control" style="font-size: 14px; background:#f1f5f9;" value="${escHtml(loginEmail)}" readonly>
+            <div style="font-size:11px; color:#64748b; margin-top:3px;">เปลี่ยนอีเมลเข้าสู่ระบบได้โดยผู้ดูแลระบบ (เมนู ตั้งค่าระบบ)</div>
           </div>
           <div class="form-group" style="margin-bottom: 10px;">
             <label style="font-size:12px; margin-bottom: 4px;">เบอร์โทรศัพท์</label>
-            <input id="p-phone" class="form-control" style="font-size: 14px;" value="${currentUser.phone || ''}">
+            <input id="p-phone" class="form-control" style="font-size: 14px;" value="${escHtml(currentUser.phone && currentUser.phone !== '-' ? currentUser.phone : '')}">
           </div>
         </div>
       `,
@@ -5886,41 +5945,97 @@ function formatCitizenForDisplay(val) {
       confirmButtonText: '💾 บันทึกการเปลี่ยนแปลง',
       cancelButtonText: 'ยกเลิก',
       confirmButtonColor: 'var(--primary-color)',
+      didOpen: (popup) => {
+        const preview = popup.querySelector('#preview-avatar');
+        const removeBtn = popup.querySelector('#p-pic-remove');
+        popup.querySelector('#p-pic').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            newPic = await ClinicBranding.makeProfilePicture(file);
+            preview.src = newPic;
+            removeBtn.style.display = '';
+            Swal.resetValidationMessage();
+          } catch (err) {
+            Swal.showValidationMessage(err.message);
+          }
+        });
+        removeBtn.addEventListener('click', () => {
+          newPic = '';
+          preview.src = avatarUrlFor({ fullName: popup.querySelector('#p-fullname').value || currentUser.fullName });
+          removeBtn.style.display = 'none';
+        });
+      },
       preConfirm: () => {
         const profileData = {
           fullName: document.getElementById('p-fullname').value.trim(),
-          email: document.getElementById('p-email').value.trim(),
           phone: document.getElementById('p-phone').value.trim()
         };
-        
         if (!profileData.fullName) {
           Swal.showValidationMessage('กรุณาระบุชื่อ-นามสกุล');
           return false;
         }
-        return profileData; // ส่งแค่ชื่อ อีเมล เบอร์โทร
+        if (newPic !== undefined) profileData.profilePic = newPic;
+        return profileData;
       }
     }).then((result) => {
       if (result.isConfirmed && result.value) {
         Swal.fire({ title: 'กำลังบันทึกข้อมูล...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
         google.script.run.withSuccessHandler(res => {
           if (res.success) {
-            // อัปเดตข้อมูลในระบบฝั่งหน้าเว็บให้เป็นปัจจุบันทันที
             currentUser.fullName = result.value.fullName;
-            currentUser.email = result.value.email;
             currentUser.phone = result.value.phone;
-            
-            // 🟢 บันทึกข้อมูลใหม่ลง localStorage เพื่อให้จำค่าหลังรีเฟรชเว็บ
+            if (result.value.profilePic !== undefined) currentUser.profilePic = result.value.profilePic;
             localStorage.setItem('currentUser', JSON.stringify(currentUser));
-            
-            // 🟢 เปลี่ยนชื่อและอักษรย่อที่มุมขวาบน
             document.getElementById('user-display-name').textContent = currentUser.fullName;
-            document.getElementById('topbar-avatar').src = 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.fullName) + '&background=87CEFA&color=fff';
-            
+            document.getElementById('topbar-avatar').src = avatarUrlFor(currentUser);
             Swal.fire('สำเร็จ', res.message, 'success');
           } else {
             Swal.fire('ผิดพลาด', res.message, 'error');
           }
         }).updateMyProfile(currentUser.userId, result.value);
+      }
+    });
+  }
+
+  // ==========================================
+  // โลโก้องค์กร (ตั้งค่าระบบ → โลโก้องค์กร)
+  // ==========================================
+  function applyOrgLogo() {
+    if (!window.ClinicBranding) return;
+    ClinicBranding.getOrgLogoUrl().then(url => {
+      document.querySelectorAll('img.org-logo').forEach(img => { if (img.getAttribute('src') !== url) img.src = url; });
+    });
+  }
+
+  async function uploadOrgLogo() {
+    const input = document.getElementById('branding-file');
+    const file = input && input.files && input.files[0];
+    if (!file) return Swal.fire('ยังไม่ได้เลือกไฟล์', 'กรุณาเลือกไฟล์รูปโลโก้ก่อน', 'warning');
+    Swal.fire({ title: 'กำลังอัปโหลดโลโก้...', text: 'กำลังสร้างไอคอนแอปขนาดต่างๆ', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+    try {
+      await ClinicBranding.uploadOrgLogo(file);
+      input.value = '';
+      applyOrgLogo();
+      Swal.fire('สำเร็จ', 'เปลี่ยนโลโก้องค์กรและไอคอนแอปเรียบร้อยแล้ว', 'success');
+    } catch (e) {
+      Swal.fire('ผิดพลาด', e.message, 'error');
+    }
+  }
+
+  function resetOrgLogo() {
+    Swal.fire({
+      title: 'ใช้โลโก้เริ่มต้น?', text: 'โลโก้องค์กรและไอคอนแอปจะกลับเป็นโลโก้เดิมของคลินิก',
+      icon: 'question', showCancelButton: true, confirmButtonText: 'ยืนยัน', cancelButtonText: 'ยกเลิก'
+    }).then(async r => {
+      if (!r.isConfirmed) return;
+      Swal.fire({ title: 'กำลังตั้งค่าโลโก้...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+      try {
+        await ClinicBranding.resetOrgLogo();
+        applyOrgLogo();
+        Swal.fire('สำเร็จ', 'กลับไปใช้โลโก้เริ่มต้นแล้ว', 'success');
+      } catch (e) {
+        Swal.fire('ผิดพลาด', e.message, 'error');
       }
     });
   }

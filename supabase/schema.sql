@@ -274,6 +274,14 @@ begin
 end $$;
 grant execute on function public.admin_reset_password(text, text) to authenticated;
 
+-- ผู้ที่ยังไม่เข้าสู่ระบบ (anon) เรียกฟังก์ชันใดๆ ไม่ได้
+revoke execute on function public.apply_ops(jsonb), public.my_profile(), public.update_my_profile(text, text, text),
+  public.clear_force_change(), public.admin_save_user(text, text, text, text, text, text, text),
+  public.admin_set_user_status(text, text), public.admin_reset_password(text, text),
+  public.current_staff_role(), public.is_staff(), public.is_admin(), public.can_write(), public.login_email(text)
+  from public, anon;
+grant execute on function public.current_staff_role(), public.is_staff(), public.is_admin(), public.can_write(), public.login_email(text) to authenticated;
+
 -- =====================================================================
 --  ขั้นตอนสุดท้าย: สร้างผู้ดูแลระบบคนแรก
 --  แก้รหัสผ่านด้านล่างเป็นของคุณเอง (อย่างน้อย 8 ตัวอักษร) แล้วรันบรรทัดนี้ "ครั้งเดียว"

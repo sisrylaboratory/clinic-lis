@@ -7,6 +7,6 @@
 //  ห้ามใส่ service_role key ในไฟล์นี้เด็ดขาด
 // =====================================================================
 window.CLINIC_CONFIG = {
-  SUPABASE_URL: 'https://YOUR-PROJECT-REF.supabase.co',
-  SUPABASE_ANON_KEY: 'YOUR-ANON-KEY'
+  SUPABASE_URL: 'https://mlemwntryndhixcwjhzx.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1sZW13bnRyeW5kaGl4Y3dqaHp4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1ODEyNTYsImV4cCI6MjExMzE1NzI1Nn0.aN15ZA22gnyeKF0akdA2wE7zo4VuAFRJL-SzpthKyfA'
 };

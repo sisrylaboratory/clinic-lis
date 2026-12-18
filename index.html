@@ -583,6 +583,167 @@
 .btn-save:hover {
   filter: brightness(0.9);
 }
+
+  /* =====================================================================
+     ธีมมืออาชีพ (Professional theme) — ใช้ฟอนต์ Noto Sans Thai เดิม
+     วางไว้ท้ายสุดเพื่อทับสไตล์เดิม
+  ===================================================================== */
+  :root {
+    --primary-color: #1d5fbf;
+    --primary-hover: #174e9e;
+    --primary-soft: #eaf1fb;
+    --secondary-color: #64748b;
+    --background-color: #f3f5f9;
+    --surface-color: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --sidebar-bg: #0f2240;
+    --sidebar-text: #aab8cf;
+    --radius: 10px;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 1px 3px rgba(15, 23, 42, 0.06), 0 6px 16px rgba(15, 23, 42, 0.05);
+  }
+
+  body { font-size: 14.5px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body:not(.dark-mode) { background: radial-gradient(1200px 600px at 10% -10%, #e3ecfa 0%, transparent 60%), var(--background-color); }
+
+  /* ---------- Scrollbar ---------- */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; border: 2px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb:hover { background-color: #94a3b8; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  /* ---------- Login ---------- */
+  .login-wrapper { border-radius: 18px; box-shadow: 0 24px 60px rgba(15, 34, 64, 0.16); border: 1px solid rgba(15, 34, 64, 0.06); }
+  .login-brand { background: linear-gradient(155deg, #0f2240 0%, #173a6e 55%, #1d5fbf 100%); padding: 48px 40px; position: relative; overflow: hidden; }
+  .login-brand::after { content: ''; position: absolute; width: 360px; height: 360px; border-radius: 50%; right: -140px; bottom: -160px; background: rgba(255, 255, 255, 0.06); }
+  .login-brand h1 { font-size: 22px; font-weight: 700; line-height: 1.5; position: relative; z-index: 1; }
+  .login-brand p { font-size: 13.5px; opacity: 0.85; position: relative; z-index: 1; }
+  .login-icon img, .login-brand img.org-logo {
+    transform: none !important; filter: none !important;
+    width: 150px; height: 150px; object-fit: contain;
+    background: #fff; border-radius: 22px; padding: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25); position: relative; z-index: 1;
+  }
+  .login-form-container { padding: 48px 52px; }
+  .login-form-container h2 { color: var(--text-main); font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .login-form-container h2::after { content: 'กรุณาเข้าสู่ระบบด้วยอีเมลและรหัสผ่านของคุณ'; display: block; font-size: 13.5px; font-weight: 400; color: var(--text-muted); margin: 6px 0 24px; }
+  .password-toggle { top: 40px; font-size: 12px; color: var(--primary-color); font-weight: 600; }
+
+  /* ---------- Forms & buttons ---------- */
+  .form-group label { font-size: 13px; color: #475569; font-weight: 600; margin-bottom: 6px; }
+  .form-control { min-height: 40px; padding: 8px 12px; border: 1px solid #d5dce6; border-radius: 8px; font-size: 14.5px; background-color: #fff; color: var(--text-main); transition: border-color .15s, box-shadow .15s; }
+  .form-control:hover { border-color: #b9c4d3; }
+  .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(29, 95, 191, 0.15); }
+  textarea.form-control { min-height: 80px; }
+  .btn-primary { border-radius: 8px; padding: 10px 16px; font-size: 15px; font-weight: 600; letter-spacing: .1px; box-shadow: var(--shadow-sm); transition: background-color .15s, box-shadow .15s, transform .05s; }
+  .btn-primary:hover { box-shadow: 0 4px 12px rgba(29, 95, 191, 0.25); }
+  .btn-primary:active { transform: translateY(1px); }
+  .btn-refresh { border-radius: 8px !important; }
+
+  /* ---------- Sidebar ---------- */
+  .sidebar { width: 264px; background: var(--sidebar-bg); color: #fff; border-right: 1px solid rgba(255, 255, 255, 0.04); }
+  .sidebar-header { display: flex; align-items: center; gap: 12px; text-align: left; padding: 20px 18px; background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+  .sidebar-logo { width: 56px; height: 56px; flex-shrink: 0; object-fit: contain; background: #fff; border-radius: 12px; padding: 5px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+  .sidebar-brand h4 { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: #f1f5f9; margin: 0; }
+  .sidebar-subtitle { font-size: 11px; color: #7f93b3; margin-top: 3px; letter-spacing: .2px; }
+  .menu-list { padding: 10px 12px 16px; }
+  .menu-section-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6f84a6; padding: 14px 10px 6px; }
+  .menu-item { display: flex; align-items: center; justify-content: flex-start; gap: 11px; padding: 10px 12px; margin: 2px 0; border-radius: 8px; border-left: none !important; color: var(--sidebar-text); font-size: 14px; font-weight: 500; transition: background-color .15s, color .15s; }
+  .menu-item .menu-icon { width: 18px; height: 18px; flex-shrink: 0; opacity: .85; }
+  .menu-item .menu-label { flex: 1; min-width: 0; }
+  .menu-item .tab-badge { margin-left: auto; }
+  .menu-item:hover { background-color: rgba(255, 255, 255, 0.06); color: #fff; }
+  .menu-item.active { background-color: var(--primary-color); color: #fff; box-shadow: 0 6px 14px rgba(29, 95, 191, 0.35); }
+  .menu-item.active .menu-icon { opacity: 1; }
+  .sidebar-footer { padding: 14px 16px 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+  .sidebar-logout { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.14); background: transparent; color: #cbd5e1; font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .15s; }
+  .sidebar-logout .menu-icon { width: 16px; height: 16px; }
+  .sidebar-logout:hover { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+
+  /* ---------- Topbar & content ---------- */
+  .topbar { height: 64px; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border-color); box-shadow: none; padding: 0 24px; }
+  #page-title { font-size: 17px; font-weight: 600; color: var(--text-main); }
+  .menu-toggle { width: 38px; height: 38px; border-radius: 8px; font-size: 20px; color: #475569; display: flex; align-items: center; justify-content: center; }
+  .menu-toggle:hover { background: #f1f5f9; }
+  #topbar-avatar { border-color: #fff !important; box-shadow: 0 0 0 2px var(--primary-color); }
+  #user-display-name { color: var(--text-main); }
+  .content-area { padding: 24px 28px; }
+
+  /* ---------- Cards ---------- */
+  .card, .lab-card, .chart-container { background: var(--surface-color); border: 1px solid var(--border-color); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+  .card { padding: 22px 24px; }
+  .card h2, .card h3 { font-weight: 700; letter-spacing: .1px; }
+
+  /* ---------- KPI cards ---------- */
+  .kpi-grid { gap: 16px; }
+  .kpi-card { border: 1px solid var(--border-color); border-left-width: 4px; border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 20px; transition: box-shadow .15s, transform .15s; }
+  .kpi-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+  .kpi-card h4 { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+  .kpi-card h2 { font-size: 30px; font-weight: 700; margin-top: 8px; }
+
+  /* ---------- Tabs ---------- */
+  .tab-container { border-bottom: 1px solid var(--border-color); gap: 2px; overflow-x: auto; scrollbar-width: none; }
+  .tab-btn { padding: 11px 16px; font-size: 14px; font-weight: 500; color: var(--text-muted); border: none; border-bottom: 2px solid transparent; border-radius: 0; margin-bottom: -1px; white-space: nowrap; }
+  .tab-btn:hover { color: var(--primary-color); background: transparent; }
+  .tab-btn.active { color: var(--primary-color); background: transparent; border-bottom-color: var(--primary-color); font-weight: 600; }
+  .sub-tab-btn { border-radius: 999px; padding: 6px 14px; font-weight: 500; }
+  .sub-tab-btn.active { background: var(--primary-color); border-color: var(--primary-color); }
+
+  /* ---------- Tables ---------- */
+  .data-table { border-collapse: separate; border-spacing: 0; border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; font-size: 14px; background: var(--surface-color); }
+  .data-table th, .data-table td { border: none; border-bottom: 1px solid var(--border-color); padding: 11px 14px; vertical-align: middle; }
+  .data-table th { background-color: #f8fafc !important; color: #475569; font-size: 12.5px; font-weight: 600; letter-spacing: .2px; white-space: nowrap; }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+  .data-table tbody tr:hover td { background-color: #f8fafc; }
+  .lab-table th, .lab-table td { border-color: var(--border-color); }
+
+  /* ---------- Badges ---------- */
+  .badge { border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; display: inline-block; line-height: 1.5; }
+  .tab-badge { background-color: #ef4444; border-radius: 999px; padding: 1px 7px; font-size: 11px; }
+
+  /* ---------- Settings: display tab ---------- */
+  .settings-section { padding-top: 8px; }
+  .settings-section-title { font-size: 16px; font-weight: 700; color: var(--text-main); margin-bottom: 4px; }
+  .settings-section-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 14px; }
+  .font-size-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-width: 760px; }
+  .font-size-grid .font-opt { margin: 0; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--surface-color); color: var(--text-main); transition: border-color .15s, box-shadow .15s; }
+  .font-size-grid .font-opt:hover { border-color: #b9c4d3; }
+  .font-size-grid .font-opt.active { border-color: var(--primary-color); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(29, 95, 191, 0.12); }
+  .font-opt-label { font-size: 14px; font-weight: 600; }
+  .font-opt-pct { font-size: 12.5px; color: var(--text-muted); }
+
+  /* ---------- SweetAlert2 popups ---------- */
+  .swal2-popup { border-radius: 14px !important; font-family: 'Noto Sans Thai', sans-serif !important; }
+  .swal2-title { font-size: 20px !important; color: var(--text-main) !important; }
+  .swal2-styled.swal2-confirm { background-color: var(--primary-color); border-radius: 8px !important; }
+  .swal2-styled.swal2-cancel { border-radius: 8px !important; }
+  .swal2-input, .swal2-select, .swal2-textarea { border-radius: 8px !important; font-size: 14.5px !important; }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 900px) {
+    .sidebar { left: -280px; width: 264px; }
+    .sidebar.show { left: 0; }
+    .content-area { padding: 16px; }
+    .topbar { padding: 0 14px; }
+  }
+  @media (max-width: 768px) {
+    .login-form-container { padding: 32px 26px; }
+    .login-brand { padding: 32px 24px; }
+    .login-icon img, .login-brand img.org-logo { width: 110px; height: 110px; }
+  }
+
+  /* ---------- Dark mode ---------- */
+  body.dark-mode { --border-color: #2b3444; --surface-color: #171d27; --background-color: #0f141c; --primary-soft: #1b2a44; }
+  body.dark-mode .topbar { background: rgba(23, 29, 39, 0.95); }
+  body.dark-mode #page-title, body.dark-mode #user-display-name { color: var(--text-main); }
+  body.dark-mode .data-table th { background-color: #1e2633 !important; color: #cbd5e1 !important; }
+  body.dark-mode .data-table tbody tr:hover td { background-color: #1e2633; }
+  body.dark-mode .form-control { background-color: #1e2633; border-color: var(--border-color); }
+  body.dark-mode .menu-toggle:hover { background: #1e2633; }
+  body.dark-mode .swal2-popup { background: #171d27; color: #e2e8f0; }
+  body.dark-mode .swal2-title { color: #f1f5f9 !important; }
 </style>
 </head>
 <body>
@@ -622,35 +783,26 @@
     <!-- Sidebar -->
     <div class="sidebar">
       <div class="sidebar-header">
-        <div style="font-size: 30px;">
-          <img src="https://i.postimg.cc/ZnZBK2JR/logo.png" width="90" alt="logo" class="mb-3 org-logo" style="max-height: 90px; object-fit: contain;">
-        </div>
-        <h4>คลินิกเทคนิคการแพทย์ซิสเตอร์ ศูนย์ระยอง</h4>
-        <div style="margin-top: 15px;">
-          <button class="btn-primary" style="width: auto; padding: 4px 12px; font-size: 11px; background-color: #dc3545; border: none; border-radius: 15px;" onclick="logout()">
-            🚪 ออกจากระบบ
-          </button>
+        <img src="https://i.postimg.cc/ZnZBK2JR/logo.png" alt="logo" class="org-logo sidebar-logo">
+        <div class="sidebar-brand">
+          <h4>คลินิกเทคนิคการแพทย์ซิสเตอร์ ศูนย์ระยอง</h4>
+          <div class="sidebar-subtitle">Laboratory &amp; Clinic Information System</div>
         </div>
       </div>
       <div class="menu-list">
-        <div class="menu-item" id="menu-dashboard" onclick="loadMenu('dashboard')">📊 Dashboard</div>
-        <div class="menu-item" id="menu-medical-record" onclick="loadMenu('medical-record')">📝 เวชระเบียน (ลงทะเบียน)</div>
-        <div class="menu-item" id="menu-counseling" onclick="loadMenu('counseling')">
-          <span>🗣️ ห้องให้คำปรึกษา</span>
-          <span id="sidebar-badge-counseling" class="tab-badge hidden">0</span>
-        </div>
-        <div class="menu-item" id="menu-blood" onclick="loadMenu('blood')">
-          <span>🩸 ห้องเจาะเลือด</span>
-          <span id="sidebar-badge-blood" class="tab-badge hidden">0</span>
-        </div>
-        <div class="menu-item" id="menu-lab" onclick="loadMenu('lab')">
-          <span>🔬 ห้องปฏิบัติการ</span>
-          <span id="sidebar-badge-lab" class="tab-badge hidden">0</span>
-        </div>
-        <div class="menu-item" id="menu-inventory" onclick="loadMenu('inventory')">📦 คลังเวชภัณฑ์ / ชุดตรวจ</div>
-        <div class="menu-item" id="menu-settings" onclick="loadMenu('settings')">⚙️ ตั้งค่าระบบ</div>
-        <div class="menu-item" id="menu-fontsize" onclick="openFontSizeSettings()">🔤 ตั้งค่าขนาดตัวอักษร</div>
-        <div class="menu-item install-app-btn hidden" id="menu-install" onclick="installApp()">📲 ติดตั้งแอปลงเครื่อง</div>
+        <div class="menu-section-label">งานบริการ</div>
+        <div class="menu-item" id="menu-dashboard" onclick="loadMenu('dashboard')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg><span class="menu-label">ภาพรวม (Dashboard)</span></div>
+        <div class="menu-item" id="menu-medical-record" onclick="loadMenu('medical-record')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span class="menu-label">เวชระเบียน (ลงทะเบียน)</span></div>
+        <div class="menu-item" id="menu-counseling" onclick="loadMenu('counseling')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></svg><span class="menu-label">ห้องให้คำปรึกษา</span><span id="sidebar-badge-counseling" class="tab-badge hidden">0</span></div>
+        <div class="menu-item" id="menu-blood" onclick="loadMenu('blood')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg><span class="menu-label">ห้องเจาะเลือด</span><span id="sidebar-badge-blood" class="tab-badge hidden">0</span></div>
+        <div class="menu-item" id="menu-lab" onclick="loadMenu('lab')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg><span class="menu-label">ห้องปฏิบัติการ</span><span id="sidebar-badge-lab" class="tab-badge hidden">0</span></div>
+        <div class="menu-section-label">การจัดการ</div>
+        <div class="menu-item" id="menu-inventory" onclick="loadMenu('inventory')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 9.4 7.55 4.24"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg><span class="menu-label">คลังเวชภัณฑ์ / ชุดตรวจ</span></div>
+        <div class="menu-item" id="menu-settings" onclick="loadMenu('settings')"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span class="menu-label">ตั้งค่าระบบ</span></div>
+        <div class="menu-item install-app-btn hidden" id="menu-install" onclick="installApp()"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg><span class="menu-label">ติดตั้งแอปลงเครื่อง</span></div>
+      </div>
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-logout" onclick="logout()"><svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg><span>ออกจากระบบ</span></button>
       </div>
     </div>
 
@@ -664,7 +816,6 @@
           <h3 id="page-title">เวชระเบียน / ลงทะเบียนผู้รับบริการ</h3>
         </div>
         <div style="display: flex; align-items: center; gap: 15px;">
-          <button type="button" class="font-size-btn" onclick="openFontSizeSettings()" title="ปรับขนาดตัวอักษร">🔤<span class="fs-label"> ขนาดตัวอักษร</span></button>
           <div class="theme-switch-wrapper" onclick="toggleTheme()" title="สลับโหมดมืด/สว่าง">
             <div class="theme-switch">
               <div class="theme-slider"></div>
@@ -1929,6 +2080,9 @@
       <button class="tab-btn" id="tab-btn-branding" onclick="switchSettingsTab('branding')">
         🏢 โลโก้องค์กร
       </button>
+      <button class="tab-btn" id="tab-btn-display" onclick="switchSettingsTab('display')">
+        🔤 การแสดงผล
+      </button>
       <button class="tab-btn" id="tab-btn-audit" onclick="switchSettingsTab('audit')">
         📋 ประวัติการใช้งาน (Audit Logs)
       </button>
@@ -1981,6 +2135,15 @@
       </div>
     </div>
 
+    <!-- แท็บ: การแสดงผล (ขนาดตัวอักษร) — ทุกสิทธิ์ใช้ได้ -->
+    <div id="tab-content-display" class="tab-content">
+      <div class="settings-section">
+        <h4 class="settings-section-title">ขนาดตัวอักษร</h4>
+        <p class="settings-section-desc">เลือกขนาดที่อ่านสบายตา หน้าจอจะเปลี่ยนทันทีและบันทึกไว้เฉพาะเครื่องนี้</p>
+        <div id="font-size-options" class="font-size-grid"></div>
+      </div>
+    </div>
+
     <!-- แท็บ 2: ประวัติการใช้งาน (Audit Logs) -->
     <div id="tab-content-audit" class="tab-content">
       <div style="background-color: #f8fafc; border-left: 4px solid #64748b; padding: 10px 15px; margin-top: 10px; margin-bottom: 15px; border-radius: 4px; font-size: 14px;">
@@ -2014,10 +2177,10 @@
   const ROLE_MATRIX = {
     "Admin": ["dashboard", "medical-record", "counseling", "blood", "lab", "inventory", "settings"],
     "System Administrator": ["dashboard", "medical-record", "counseling", "blood", "lab", "inventory", "settings"],
-    "MRO": ["dashboard", "medical-record"],
-    "Counselor": ["dashboard", "counseling"],
-    "Lab": ["dashboard", "blood", "lab"], // ❌ เอา inventory/settings ออกตามตาราง
-    "Viewer": ["dashboard", "medical-record", "counseling", "blood", "lab"] // 👁️ เข้าเมนูได้แต่จะถูกล็อคด้วย CSS ให้ดูเท่านั้น
+    "MRO": ["dashboard", "medical-record", "settings"],
+    "Counselor": ["dashboard", "counseling", "settings"],
+    "Lab": ["dashboard", "blood", "lab", "settings"], // ไม่มี inventory; ตั้งค่าระบบเห็นเฉพาะแท็บการแสดงผล
+    "Viewer": ["dashboard", "medical-record", "counseling", "blood", "lab", "settings"] // 👁️ เข้าเมนูได้แต่จะถูกล็อคด้วย CSS ให้ดูเท่านั้น
   };
 
   let autoRefreshInterval = null;
@@ -2201,7 +2364,7 @@
     
     document.getElementById('user-display-name').textContent = currentUser.fullName;
     document.getElementById('user-role-name').textContent = currentUser.role;
-    document.getElementById('topbar-avatar').src = currentUser.profilePic || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.fullName) + '&background=87CEFA&color=fff';
+    document.getElementById('topbar-avatar').src = currentUser.profilePic || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.fullName) + '&background=1d5fbf&color=fff';
 
     if (currentUser.role === "Viewer") {
       document.body.classList.add('role-viewer');
@@ -2216,7 +2379,7 @@
     allMenus.forEach(menu => {
       const el = document.getElementById('menu-' + menu);
       if(el) {
-        el.style.display = allowedMenus.includes(menu) ? 'block' : 'none';
+        el.style.display = allowedMenus.includes(menu) ? '' : 'none';
       }
     });
 
@@ -2237,6 +2400,8 @@
       }
     });
 
+    setupSettingsForRole();
+
     // โหลดข้อมูลทุกเมนูครั้งเดียวทันทีที่ Login
     preloadAllMenuData(allowedMenus);
 
@@ -2255,7 +2420,7 @@
     if (allowedMenus.includes('counseling')) { loadCounselingQueue(); loadPrepQueue(); loadReferralQueue(); }
     if (allowedMenus.includes('blood')) loadBloodQueue();
     if (allowedMenus.includes('lab')) { loadLabTasks(); loadApproveQueue(); }
-    if (allowedMenus.includes('inventory') || allowedMenus.includes('settings')) loadSettingsData();
+    if (allowedMenus.includes('inventory') || isSettingsAdmin()) loadSettingsData();
   }
 
   // 🟢 4. สลับเมนูโดยใช้การซ่อน/แสดง (Toggle View) ไม่โหลดซ้ำ ไม่กระพริบ
@@ -5509,7 +5674,8 @@ function formatCitizenForDisplay(val) {
 
   // ฟังก์ชันสลับหน้าแท็บในหน้าตั้งค่าระบบ
   function switchSettingsTab(tabName) {
-    const tabs = ['users', 'branding', 'audit'];
+    const tabs = ['users', 'branding', 'display', 'audit'];
+    if (tabName === 'display') renderFontSizeOptions();
     
     // ซ่อนเนื้อหาและลบสีปุ่มที่ Active อยู่เดิม
     tabs.forEach(t => {
@@ -5783,6 +5949,46 @@ function formatCitizenForDisplay(val) {
     return FONT_SIZE_OPTIONS.reduce((best, o) => Math.abs(o.value - saved) < Math.abs(best - saved) ? o.value : best, 1);
   }
 
+  function isSettingsAdmin() {
+    return !!currentUser && ['Admin', 'System Administrator'].includes(currentUser.role);
+  }
+
+  // ผู้ใช้ทั่วไปเห็นเฉพาะแท็บ "การแสดงผล" ในหน้าตั้งค่าระบบ
+  function setupSettingsForRole() {
+    const pane = document.getElementById('pane-settings');
+    if (!pane) return;
+    if (!isSettingsAdmin()) {
+      ['users', 'branding', 'audit'].forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const content = document.getElementById('tab-content-' + t);
+        if (btn) btn.remove();
+        if (content) content.remove();
+      });
+      const refresh = pane.querySelector('.btn-refresh');
+      if (refresh) refresh.remove();
+      switchSettingsTab('display');
+    }
+    renderFontSizeOptions();
+  }
+
+  function renderFontSizeOptions() {
+    const box = document.getElementById('font-size-options');
+    if (!box) return;
+    const current = getFontScale();
+    box.innerHTML = FONT_SIZE_OPTIONS.map(o => `
+      <button type="button" class="font-opt ${o.value === current ? 'active' : ''}" data-scale="${o.value}" onclick="selectFontSize(${o.value})">
+        <span class="font-opt-label">${o.label}</span>
+        <span class="font-opt-pct">${Math.round(o.value * 100)}%</span>
+      </button>`).join('');
+  }
+
+  function selectFontSize(scale) {
+    localStorage.setItem('clinic_font_scale', String(scale));
+    applyFontScale(scale);
+    renderFontSizeOptions();
+    if (window.Swal) Swal.fire({ toast: true, position: 'top-end', icon: 'success', title: 'บันทึกขนาดตัวอักษรแล้ว', showConfirmButton: false, timer: 1400 });
+  }
+
   function openFontSizeSettings() {
     const original = getFontScale();
     let chosen = original;
@@ -5904,7 +6110,7 @@ function formatCitizenForDisplay(val) {
   // ระบบตั้งค่าโปรไฟล์ส่วนตัว (ฉบับอักษรย่อ)
   // ==========================================
   function avatarUrlFor(user) {
-    return (user && user.profilePic) || ('https://ui-avatars.com/api/?name=' + encodeURIComponent((user && user.fullName) || 'User') + '&background=87CEFA&color=fff');
+    return (user && user.profilePic) || ('https://ui-avatars.com/api/?name=' + encodeURIComponent((user && user.fullName) || 'User') + '&background=1d5fbf&color=fff');
   }
 
   function openProfileModal() {

@@ -3,7 +3,7 @@
  * - ไม่เก็บข้อมูลผู้รับบริการ: คำขอไปยัง Supabase และเว็บภายนอกอื่นๆ ผ่านตรงไปยังเครือข่ายเสมอ
  * - ใช้แบบ network-first: มีอินเทอร์เน็ตจะได้เวอร์ชันล่าสุดเสมอ
  */
-const CACHE = 'clinic-lis-v2';
+const CACHE = 'clinic-lis-v3';
 const APP_FILES = [
   './', './index.html', './report.html', './config.js',
   './js/server.js', './js/gas-shim.js', './manifest.webmanifest'

@@ -5733,8 +5733,8 @@ function formatCitizenForDisplay(val) {
     let chosen = original;
     const optionsHtml = FONT_SIZE_OPTIONS.map(o => `
       <button type="button" class="font-opt ${o.value === original ? 'active' : ''}" data-scale="${o.value}">
-        <span style="font-size:${Math.round(15 * o.value)}px; font-weight:600;">ก ข ค Aa 123</span>
-        <span>${o.label} (${Math.round(o.value * 100)}%)</span>
+        <span style="font-size:15px; font-weight:600;">${o.label}</span>
+        <span style="font-size:14px; color:#666;">${Math.round(o.value * 100)}%</span>
       </button>`).join('');
     Swal.fire({
       title: '🔤 ตั้งค่าขนาดตัวอักษร',
